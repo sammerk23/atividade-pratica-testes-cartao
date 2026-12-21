@@ -33,9 +33,9 @@ describe("A. Validação da idade", () => {
   });
 
   test("1. rejeita solicitante com idade inferior a 18 anos", () => {
-    expect(() =>
-      solicitarCartao("Ana Souza", 17, "12345678901", 2500)
-    ).toThrow("Idade inválida");
+    expect(() => solicitarCartao("Ana Souza", 17, "12345678901", 2500)).toThrow(
+      "Idade inválida"
+    );
   });
 
   test("2. rejeita idade que não seja um número inteiro", () => {
@@ -45,9 +45,9 @@ describe("A. Validação da idade", () => {
   });
 
   test("3. não consulta inadimplência quando a idade é inválida", () => {
-    expect(() =>
-      solicitarCartao("Ana Souza", 17, "12345678901", 2500)
-    ).toThrow("Idade inválida");
+    expect(() => solicitarCartao("Ana Souza", 17, "12345678901", 2500)).toThrow(
+      "Idade inválida"
+    );
 
     expect(consultarInadimplencia).not.toHaveBeenCalled();
   });
@@ -55,12 +55,7 @@ describe("A. Validação da idade", () => {
   test("4. aceita solicitante com idade exatamente igual a 18 anos", () => {
     consultarInadimplencia.mockReturnValue(false);
 
-    const resultado = solicitarCartao(
-      "Ana Souza",
-      18,
-      "12345678901",
-      1500
-    );
+    const resultado = solicitarCartao("Ana Souza", 18, "12345678901", 1500);
 
     expect(resultado.modalidade).toBe("Padrão");
     expect(resultado.limite).toBe(1500);
